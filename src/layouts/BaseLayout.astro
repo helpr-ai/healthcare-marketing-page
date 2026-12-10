@@ -11,7 +11,13 @@ interface Props {
 }
 
 const { title, description, ogImage = '/og-default.png' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+// In de static build met format: 'file' is Astro.url.pathname bijvoorbeeld '/mto.html'.
+// We normaliseren naar de schone URL ('/mto', en '/' voor de homepage) zodat de
+// Header de juiste link kan markeren als actief.
+const rawPath = Astro.url.pathname.replace(/\.html$/, '');
+const currentPath = rawPath === '/index' ? '/' : rawPath || '/';
+const canonical = new URL(currentPath === '/' ? '' : currentPath, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -53,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <a class="skip-link" href="#main">Direct naar de inhoud</a>
-    <Header currentPath={Astro.url.pathname} />
+    <Header currentPath={currentPath} />
     <main id="main">
       <slot />
     </main>

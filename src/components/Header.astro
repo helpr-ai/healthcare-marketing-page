@@ -40,7 +40,7 @@ const productOpen = productLinks.some((l) => currentPath === l.href);
     </button>
 
     <nav id="site-nav" aria-label="Hoofdmenu" class="nav">
-      <details class="dd" open={productOpen ? '' : undefined}>
+      <details class:list={['dd', { active: productOpen }]} open={productOpen ? '' : undefined}>
         <summary>
           Onze producten
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -119,9 +119,16 @@ const productOpen = productLinks.some((l) => currentPath === l.href);
     align-items: center;
   }
 
-  .nav a[aria-current='page'] {
-    color: var(--color-primary);
-    font-weight: var(--font-weight-semibold);
+  .nav > a[aria-current='page'] {
+    color: var(--color-heading);
+    font-weight: var(--font-weight-bold);
+    box-shadow: inset 0 -2px 0 var(--color-primary);
+  }
+
+  .nav > a.cta[aria-current='page'] {
+    box-shadow: none;
+    background: var(--color-primary-dark);
+    color: var(--color-on-primary);
   }
 
   .nav .cta {
@@ -151,6 +158,11 @@ const productOpen = productLinks.some((l) => currentPath === l.href);
     align-items: center;
     gap: 8px;
     stroke: var(--color-primary);
+  }
+
+  .dd.active summary {
+    font-weight: var(--font-weight-bold);
+    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
 
   .dd-panel {
@@ -183,6 +195,11 @@ const productOpen = productLinks.some((l) => currentPath === l.href);
   .dd-panel a:hover,
   .dd-panel a:focus-visible {
     background: var(--color-peach-bg);
+  }
+
+  .dd-panel a[aria-current='page'] {
+    background: var(--color-peach-bg);
+    font-weight: var(--font-weight-bold);
   }
 
   .menu-toggle {
