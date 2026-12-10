@@ -1,0 +1,79 @@
+---
+/*
+ * Kennismakingsformulier
+ *
+ * Wordt verwerkt door Netlify Forms. Spam-bescherming via een honeypot-veld
+ * ('bot-field'); dat veld is onzichtbaar en krijgt bij echte bezoekers geen
+ * invulling. Na indienen volgt een redirect naar /bedankt.
+ *
+ * De agenda-koppeling (bijv. Calendly) komt los op deze plek; dat staat op de
+ * nog-te-doen-lijst (zie README).
+ */
+
+interface Props {
+  variant?: 'card' | 'inline';
+}
+
+const { variant = 'card' } = Astro.props;
+
+const wrapperStyle =
+  variant === 'card'
+    ? 'border: 1px solid #EFDCD1; border-radius: 24px; padding: 36px; background: #FFFFFF; display: flex; flex-direction: column; gap: 20px'
+    : 'display: flex; flex-direction: column; gap: 20px';
+---
+
+<form
+  name="kennismaking"
+  method="POST"
+  action="/bedankt?type=kennismaking"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  style={wrapperStyle}
+>
+  <input type="hidden" name="form-name" value="kennismaking" />
+  <p class="honeypot" aria-hidden="true">
+    <label>Niet invullen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 30px; line-height: 1.15; color: #1D2257">Plan een kennismaking</h2>
+    <p style="margin: 0; font-size: 17px">In 30 minuten laten we zien hoe onze AI-gesprekken werken en welke inzichten ze opleveren.</p>
+  </div>
+
+  <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+    <legend style="font-weight: 600; color: #1D2257; font-size: 16px; padding: 0; margin-bottom: 10px">Hoe wilt u spreken?</legend>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #B79685; border-radius: 999px; font-size: 16px; color: #1D2257; background: #FFFFFF; cursor: pointer"><input type="radio" name="voorkeur" value="Online via Google Meet" checked style="accent-color: #3A4BAD; width: 18px; height: 18px; margin: 0" />Online via Google Meet</label>
+      <label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #B79685; border-radius: 999px; font-size: 16px; color: #1D2257; background: #FFFFFF; cursor: pointer"><input type="radio" name="voorkeur" value="Telefonisch" style="accent-color: #3A4BAD; width: 18px; height: 18px; margin: 0" />Telefonisch</label>
+      <label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #B79685; border-radius: 999px; font-size: 16px; color: #1D2257; background: #FFFFFF; cursor: pointer"><input type="radio" name="voorkeur" value="Op locatie" style="accent-color: #3A4BAD; width: 18px; height: 18px; margin: 0" />Op locatie</label>
+    </div>
+  </fieldset>
+
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-naam" style="font-weight: 600; color: #1D2257; font-size: 16px">Naam</label><input id="k-naam" name="naam" type="text" required autocomplete="name" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-org" style="font-weight: 600; color: #1D2257; font-size: 16px">Organisatie</label><input id="k-org" name="organisatie" type="text" autocomplete="organization" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-mail" style="font-weight: 600; color: #1D2257; font-size: 16px">E-mailadres</label><input id="k-mail" name="email" type="email" required autocomplete="email" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-tel" style="font-weight: 600; color: #1D2257; font-size: 16px">Telefoon (bij een telefonisch gesprek)</label><input id="k-tel" name="telefoon" type="tel" autocomplete="tel" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-onderwerp" style="font-weight: 600; color: #1D2257; font-size: 16px">Waar gaat uw vraag over?</label><select id="k-onderwerp" name="onderwerp" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; min-height: 48px; padding: 0 12px"><option>Medewerkerstevredenheidsonderzoek (MTO)</option><option>Prospectieve risico-inventarisatie (PRI)</option><option>Intake en PREM</option><option>Safety Culture Ladder voor de zorg</option><option>Iets anders</option></select></div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="k-vraag" style="font-weight: 600; color: #1D2257; font-size: 16px">Toelichting (optioneel)</label><textarea id="k-vraag" name="toelichting" rows="4" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #B79685; border-radius: 12px; padding: 12px 14px; resize: vertical"></textarea></div>
+
+  <p style="margin: 0; font-size: 15px; color: #5B6080">Na uw aanvraag sturen we een agendakoppeling (Calendly) om een moment te kiezen.</p>
+
+  <button type="submit" style="align-self: flex-start; font: inherit; background: #3A4BAD; color: #FFFFFF; border: 0; padding: 0 26px; min-height: 52px; border-radius: 14px; font-weight: 600; cursor: pointer">Plan de kennismaking</button>
+
+  <p style="margin: 0; font-size: 14px; color: #5B6080">We gebruiken uw gegevens alleen om contact met u op te nemen. Lees <a href="/veiligheid-en-privacy#privacy">hoe we met gegevens omgaan</a>.</p>
+</form>
+
+<style>
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

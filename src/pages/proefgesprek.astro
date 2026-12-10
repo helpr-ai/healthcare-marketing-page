@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProefgesprekForm from '../components/ProefgesprekForm.astro';
+
+const title = 'Voer een proefgesprek — Helpr Healthcare';
+const description =
+  'Ervaar zelf hoe een AI-gesprek van Helpr Healthcare verloopt. Vraag een korte proefgesprek-link aan voor het MTO, de PRI of de Safety Culture Ladder.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section style="background: #FCF1EB">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-direction: column; gap: 28px">
+      <nav aria-label="Kruimelpad" style="font-size: 15px; color: #5B6080"><a href="/" style="color: #4A5390">Home</a> / Voer een proefgesprek</nav>
+      <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; color: #1D2257; font-weight: 700">Voer een proefgesprek</h1>
+      <p style="margin: 0; font-size: 21px; line-height: 1.55; max-width: 40em">Horen hoe het klinkt is overtuigender dan lezen. In een paar minuten ervaart u zelf hoe onze AI een gesprek voert, doorvraagt en een verslag oplevert. Vul uw gegevens in en kies het gesprek dat u wilt proberen; u krijgt per e-mail een link naar het proefgesprek.</p>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 32px 56px; align-items: start">
+      <ProefgesprekForm />
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.2; color: #1D2257">Wat kunt u verwachten?</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+          <li style="padding: 14px 0; border-top: 1px solid #EFDCD1; display: flex; flex-direction: column; gap: 6px"><strong style="color: #1D2257">Een gesprek van een paar minuten.</strong><span>Korter dan een echte sessie, maar genoeg om de toon en het doorvragen te ervaren.</span></li>
+          <li style="padding: 14px 0; border-top: 1px solid #EFDCD1; display: flex; flex-direction: column; gap: 6px"><strong style="color: #1D2257">Op uw eigen moment.</strong><span>U start het gesprek wanneer het u uitkomt, vanaf telefoon of computer.</span></li>
+          <li style="padding: 14px 0; border-top: 1px solid #EFDCD1; display: flex; flex-direction: column; gap: 6px"><strong style="color: #1D2257">Geen verplichtingen.</strong><span>Een proefgesprek is vrijblijvend. Liever eerst een demo met uitleg? <a href="/#contact">Plan een kennismaking</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

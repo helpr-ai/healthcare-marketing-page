@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Bedankt — Helpr Healthcare';
+const description = 'Uw bericht is ontvangen. We nemen snel contact op.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section style="background: #FCF1EB">
+    <div style="max-width: 780px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 20px">
+      <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; color: #1D2257; font-weight: 700">Bedankt voor uw bericht</h1>
+      <p style="margin: 0; font-size: 21px; line-height: 1.55">We hebben uw aanvraag ontvangen en nemen binnen één werkdag contact met u op.</p>
+      <p style="margin: 0; font-size: 17px">Kon uw aanvraag niet wachten? Mail ons direct op <a href="mailto:info@helprhealthcare.ai">info@helprhealthcare.ai</a>.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+        <a href="/" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center; border: 1.5px solid #D9B19E">Terug naar de homepage</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

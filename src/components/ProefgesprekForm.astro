@@ -1,0 +1,60 @@
+---
+/*
+ * Proefgesprekformulier
+ *
+ * Wordt verwerkt door Netlify Forms. Honeypot via het veld 'bot-field'.
+ * Na indienen volgt een redirect naar /bedankt.
+ *
+ * De manier waarop de proefgesprek-link daarna wordt verstuurd, bepaalt Erik
+ * (zie README en CLAUDE.md).
+ */
+
+interface Props {
+  variant?: 'card' | 'inline';
+}
+
+const { variant = 'card' } = Astro.props;
+
+const wrapperStyle =
+  variant === 'card'
+    ? 'background: #EEF0FA; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px'
+    : 'display: flex; flex-direction: column; gap: 20px';
+---
+
+<form
+  name="proefgesprek"
+  method="POST"
+  action="/bedankt?type=proefgesprek"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  style={wrapperStyle}
+>
+  <input type="hidden" name="form-name" value="proefgesprek" />
+  <p class="honeypot" aria-hidden="true">
+    <label>Niet invullen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 30px; line-height: 1.15; color: #1D2257">Voer een proefgesprek</h2>
+    <p style="margin: 0; font-size: 17px">Ervaar zelf hoe een AI-gesprek verloopt. U ontvangt per e-mail een link naar een kort proefgesprek van een paar minuten.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="p-naam" style="font-weight: 600; color: #1D2257; font-size: 16px">Naam</label><input id="p-naam" name="naam" type="text" required autocomplete="name" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #8E95C9; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="p-mail" style="font-weight: 600; color: #1D2257; font-size: 16px">E-mailadres</label><input id="p-mail" name="email" type="email" required autocomplete="email" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #8E95C9; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="p-org" style="font-weight: 600; color: #1D2257; font-size: 16px">Organisatie</label><input id="p-org" name="organisatie" type="text" autocomplete="organization" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #8E95C9; border-radius: 12px; min-height: 48px; padding: 0 14px" /></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><label for="p-gesprek" style="font-weight: 600; color: #1D2257; font-size: 16px">Welk gesprek wilt u proberen?</label><select id="p-gesprek" name="gesprek" style="font: inherit; font-size: 17px; color: #1D2257; background: #FFFFFF; border: 1.5px solid #8E95C9; border-radius: 12px; min-height: 48px; padding: 0 12px"><option>Medewerkerstevredenheidsonderzoek (MTO)</option><option>Prospectieve risico-inventarisatie (PRI)</option><option>Safety Culture Ladder voor de zorg</option></select></div>
+
+  <button type="submit" style="align-self: flex-start; font: inherit; background: #3A4BAD; color: #FFFFFF; border: 0; padding: 0 26px; min-height: 52px; border-radius: 14px; font-weight: 600; cursor: pointer">Vraag een proefgesprek aan</button>
+
+  <p style="margin: 0; font-size: 14px; color: #5B6080">We gebruiken uw gegevens alleen om u de proefgesprek-link te sturen. Lees <a href="/veiligheid-en-privacy#privacy">hoe we met gegevens omgaan</a>.</p>
+</form>
+
+<style>
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

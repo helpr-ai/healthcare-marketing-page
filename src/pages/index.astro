@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KennismakingForm from '../components/KennismakingForm.astro';
 
 const title = 'Helpr Healthcare — AI-gesprekken in de zorg';
 const description =
@@ -213,15 +214,13 @@ const description =
 
   <section id="contact" style="background: #FCF1EB">
     <div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 48px">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 32px 72px; align-items: start">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 72px; align-items: start">
         <div style="display: flex; flex-direction: column; gap: 16px">
           <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.015em; color: #1D2257">Kennismaken</h2>
-          <p style="margin: 0">Welke vraag speelt er in uw organisatie? In 30 minuten laten we zien hoe onze AI-gesprekken werken en welke inzichten ze opleveren. Liever eerst zelf ervaren? Probeer het uit met een kort proefgesprek.</p>
+          <p style="margin: 0">Welke vraag speelt er in uw organisatie? In 30 minuten laten we zien hoe onze AI-gesprekken werken en welke inzichten ze opleveren.</p>
+          <p style="margin: 0">Liever eerst zelf ervaren? <a href="/proefgesprek">Voer een proefgesprek</a> van een paar minuten.</p>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-self: center">
-          <a href="/contact#kennismaking" style="background: #3A4BAD; color: #FFFFFF; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center">Plan een kennismaking</a>
-          <a href="/contact#proefgesprek" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center; border: 1.5px solid #D9B19E">Voer een proefgesprek</a>
-        </div>
+        <KennismakingForm />
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
         <div style="background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
