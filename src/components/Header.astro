@@ -1,0 +1,245 @@
+---
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '' } = Astro.props;
+
+const productLinks = [
+  { href: '/mto', label: 'Medewerkerstevredenheids­onderzoek (MTO)' },
+  { href: '/pri', label: 'Prospectieve risico-inventarisatie (PRI)' },
+  { href: '/intake-prem', label: 'Intake en PREM' },
+  { href: '/safety-culture-ladder', label: 'Safety Culture Ladder voor de zorg' },
+];
+
+const productOpen = productLinks.some((l) => currentPath === l.href);
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="logo" aria-label="Helpr Healthcare, naar de homepage">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="var(--color-primary)"></rect>
+        <rect x="8" y="13" width="3" height="8" rx="1.5" fill="var(--color-peach-accent)"></rect>
+        <rect x="13.5" y="8" width="3" height="18" rx="1.5" fill="var(--color-peach-accent)"></rect>
+        <rect x="19" y="11" width="3" height="12" rx="1.5" fill="var(--color-peach-accent)"></rect>
+        <rect x="24.5" y="14.5" width="3" height="5" rx="1.5" fill="var(--color-peach-accent)"></rect>
+      </svg>
+      <span class="wordmark">Helpr <span class="wordmark-tail">Healthcare</span></span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Menu openen"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+
+    <nav id="site-nav" aria-label="Hoofdmenu" class="nav">
+      <details class="dd" open={productOpen ? '' : undefined}>
+        <summary>
+          Onze producten
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </summary>
+        <div class="dd-panel">
+          {productLinks.map((l) => (
+            <a
+              href={l.href}
+              aria-current={currentPath === l.href ? 'page' : undefined}
+              set:html={l.label}
+            />
+          ))}
+        </div>
+      </details>
+      <a href="/over-ons" aria-current={currentPath === '/over-ons' ? 'page' : undefined}>Over ons</a>
+      <a href="/veelgestelde-vragen" aria-current={currentPath === '/veelgestelde-vragen' ? 'page' : undefined}>Veelgestelde vragen</a>
+      <a href="/contact" class="cta" aria-current={currentPath === '/contact' ? 'page' : undefined}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--color-peach-border);
+    position: relative;
+    z-index: 20;
+  }
+
+  .bar {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 16px var(--page-padding-inline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-heading);
+  }
+
+  .wordmark {
+    font-size: 22px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+  }
+
+  .wordmark-tail {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+    font-size: 16px;
+  }
+
+  .nav a {
+    color: var(--color-heading);
+    text-decoration: none;
+    padding: 10px 0;
+    min-height: var(--touch-target);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav a[aria-current='page'] {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .nav .cta {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 0 22px;
+    border-radius: var(--radius-input);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .nav .cta:hover {
+    background: var(--color-primary-dark);
+    color: var(--color-on-primary);
+  }
+
+  .dd {
+    position: relative;
+  }
+
+  .dd summary {
+    cursor: pointer;
+    color: var(--color-heading);
+    padding: 10px 0;
+    min-height: var(--touch-target);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    stroke: var(--color-primary);
+  }
+
+  .dd-panel {
+    position: absolute;
+    top: 100%;
+    left: -14px;
+    z-index: 30;
+    min-width: 300px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-peach-border);
+    border-radius: var(--radius-panel);
+    padding: 8px;
+    box-shadow: 0 24px 48px -28px rgba(29, 34, 87, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dd-panel a {
+    color: var(--color-heading);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: var(--radius-slot);
+    min-height: var(--touch-target);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .dd-panel a:hover,
+  .dd-panel a:focus-visible {
+    background: var(--color-peach-bg);
+  }
+
+  .menu-toggle {
+    display: none;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--color-peach-border);
+    border-radius: var(--radius-input);
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px 0 16px;
+      font-size: 17px;
+    }
+    .menu-toggle[aria-expanded='true'] ~ .nav {
+      display: flex;
+    }
+    .nav a,
+    .dd summary {
+      padding: 12px 4px;
+    }
+    .nav .cta {
+      margin-top: 8px;
+      padding: 0 22px;
+      justify-content: center;
+    }
+    .dd-panel {
+      position: static;
+      min-width: 0;
+      border: none;
+      box-shadow: none;
+      padding: 0 0 8px 12px;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.site-header .menu-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', !open ? 'Menu sluiten' : 'Menu openen');
+    });
+  }
+</script>

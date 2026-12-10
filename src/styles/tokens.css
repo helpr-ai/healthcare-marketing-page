@@ -1,0 +1,85 @@
+/*
+  Designtokens voor de build.
+  Overgenomen uit design/tokens.css (versie 3, december 2026).
+  Lettertypes worden apart geladen via public/fonts/fonts.css.
+*/
+
+:root {
+  /* Kleuren: tekst */
+  --color-heading: #1D2257;
+  --color-text: #474C6A;
+  --color-muted: #5B6080;
+  --color-breadcrumb-link: #4A5390;
+
+  /* Kleuren: merk */
+  --color-primary: #3A4BAD;
+  --color-primary-dark: #2F3E94;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-muted: #E6E8F7;
+
+  /* Kleuren: perzik */
+  --color-peach-bg: #FCF1EB;
+  --color-peach-accent: #F0C4AE;
+  --color-peach-border: #EFDCD1;
+  --color-peach-line: #E3C9BA;
+  --color-peach-strong: #D9B19E;
+  --color-input-border: #B79685;
+
+  /* Kleuren: koel blauw */
+  --color-blue-soft: #EEF0FA;
+  --color-blue-line: #C9CEEE;
+  --color-blue-border: #8E95C9;
+
+  /* Kleuren: footer */
+  --color-footer-bg: #1D2257;
+  --color-footer-text: #D8DBF0;
+  --color-footer-heading: #F0C4AE;
+  --color-footer-line: #3A4180;
+
+  /* Kleuren: fotoplekken */
+  --color-photo-warm: #F0C4AE;
+  --color-photo-warm-text: #6E5545;
+  --color-photo-deep: #D9B19E;
+  --color-photo-deep-text: #4A3A30;
+
+  /* Typografie */
+  --font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-base: 18px;
+  --line-height-base: 1.6;
+  --font-size-h1: clamp(38px, 4.6vw, 60px);
+  --line-height-h1: 1.06;
+  --letter-spacing-h1: -0.02em;
+  --font-size-h2: clamp(30px, 3.4vw, 44px);
+  --line-height-h2: 1.12;
+  --letter-spacing-h2: -0.015em;
+  --font-size-h2-small: clamp(28px, 3vw, 38px);
+  --font-size-h3: 24px;
+  --font-size-lead: 21px;
+  --font-size-small: 16px;
+  --font-size-xsmall: 15px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Vormen */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-card-small: 20px;
+  --radius-panel: 16px;
+  --radius-button: 14px;
+  --radius-input: 12px;
+  --radius-slot: 10px;
+
+  /* Layout */
+  --content-max-width: 1200px;
+  --page-padding-inline: 32px;
+  --section-padding-block: 88px;
+  --touch-target: 44px;
+  --button-height: 52px;
+  --input-height: 48px;
+
+  /* Focus */
+  --focus-ring: 3px solid #3A4BAD;
+  --focus-offset: 3px;
+}

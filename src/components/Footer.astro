@@ -1,0 +1,129 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="grid">
+      <div class="brand">
+        <span class="wordmark">Helpr <span class="wordmark-tail">Healthcare</span></span>
+        <p>AI-gesprekken voor ziekenhuizen, zelfstandige klinieken en andere zorgverleners.</p>
+      </div>
+
+      <nav aria-label="Onze producten" class="col">
+        <p class="col-title">Onze producten</p>
+        <a href="/mto">Medewerkerstevredenheids&shy;onderzoek (MTO)</a>
+        <a href="/pri">Prospectieve risico-inventarisatie</a>
+        <a href="/intake-prem">Intake en PREM</a>
+        <a href="/safety-culture-ladder">Safety Culture Ladder voor de zorg</a>
+      </nav>
+
+      <nav aria-label="Juridisch" class="col">
+        <p class="col-title">Juridisch</p>
+        <a href="/veiligheid-en-privacy#privacy">Privacy</a>
+        <a href="/veiligheid-en-privacy#verwerking">Verwerking</a>
+        <a href="/veiligheid-en-privacy#gegevensexport">Gegevensexport</a>
+        <a href="/veiligheid-en-privacy#security">Security</a>
+      </nav>
+
+      <div class="col">
+        <p class="col-title">Bel of mail</p>
+        <p class="phone">[telefoonnummer]</p>
+        <a href="mailto:info@helprhealthcare.ai">info@helprhealthcare.ai</a>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>Helpr Healthcare is een onderneming van <a href="https://www.sandstephealthcare.nl">Sandstep Healthcare</a> en <a href="https://helpr.ai">Helpr.ai</a>.</span>
+      <span>&copy; {year} Helpr Healthcare &middot; helprhealthcare.ai &middot; Privacyverklaring [link] &middot; Algemene voorwaarden [link]</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-footer-bg);
+    color: var(--color-footer-text);
+  }
+
+  .inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 64px var(--page-padding-inline) 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 36px 40px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wordmark {
+    font-size: 22px;
+    font-weight: var(--font-weight-bold);
+    color: #FFFFFF;
+  }
+
+  .wordmark-tail {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-footer-heading);
+  }
+
+  .brand p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+  }
+
+  .col-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-footer-heading);
+  }
+
+  .col a,
+  .col .phone {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 7px 0;
+    margin: 0;
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .col a:hover {
+    color: var(--color-footer-heading);
+  }
+
+  .legal {
+    border-top: 1px solid var(--color-footer-line);
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    font-size: 14px;
+  }
+
+  .legal a {
+    color: #FFFFFF;
+  }
+</style>
