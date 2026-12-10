@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Intake en PREM — Helpr Healthcare';
+const description =
+  'Een AI-gesprek vóór het consult haalt klachten, voorgeschiedenis, medicatie en verwachtingen op. Na de behandeling volgt een evaluatiegesprek. De medisch specialist leest een gestructureerd verslag.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section style="background: #FCF1EB">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-direction: column; gap: 40px">
+      <nav aria-label="Kruimelpad" style="font-size: 15px; color: #5B6080"><a href="/" style="color: #4A5390">Home</a> / Intake en PREM</nav>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px 72px; align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <span style="background: #FFFFFF; color: #1D2257; font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; border: 1.5px solid #B79685">Ontwikkeling vanaf Q1 2027</span>
+            <span style="font-size: 15px; color: #5B6080">Werkgroep met artsen uit de praktijk</span>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; color: #1D2257; font-weight: 700">De patiënt goed voorbereid de spreekkamer in</h1>
+          <p style="margin: 0; font-size: 21px; line-height: 1.55; max-width: 34em">Een AI-gesprek vóór het consult haalt klachten, voorgeschiedenis, medicatie en verwachtingen op. Na de behandeling volgt een evaluatiegesprek. De medisch specialist leest een gestructureerd verslag en begint het consult waar het gesprek ophield.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+            <a href="#contact" style="background: #3A4BAD; color: #FFFFFF; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center">Plan een gesprek</a>
+            <a href="#grenzen" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center; border: 1.5px solid #D9B19E">Lees wat het niet doet</a>
+          </div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EFDCD1; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <h2 style="margin: 0; font-size: 20px; color: #1D2257">Opbouw van het intakeverslag</h2>
+            <span style="font-size: 14px; color: #5B6080">Voorbeeldstructuur</span>
+          </div>
+          <dl style="margin: 0; display: flex; flex-direction: column; font-size: 17px; line-height: 1.45">
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #EFDCD1"><dt style="color: #1D2257; font-weight: 600">Klachtenbeeld</dt><dd style="margin: 0">Wat, sinds wanneer en hoe het verloopt</dd></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #EFDCD1"><dt style="color: #1D2257; font-weight: 600">Voorgeschiedenis</dt><dd style="margin: 0">Eerdere aandoeningen en behandelingen</dd></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #EFDCD1"><dt style="color: #1D2257; font-weight: 600">Medicatie</dt><dd style="margin: 0">Huidig gebruik en allergieën</dd></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #EFDCD1"><dt style="color: #1D2257; font-weight: 600">Contra-indicaties</dt><dd style="margin: 0">Volgens de lijst van het specialisme</dd></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #EFDCD1"><dt style="color: #1D2257; font-weight: 600">Verwachtingen</dt><dd style="margin: 0">Wat de patiënt van de behandeling hoopt en vreest</dd></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 16px; padding: 12px 0"><dt style="color: #1D2257; font-weight: 600">Aandachtspunten</dt><dd style="margin: 0">Antwoorden die volgens de escalatieregels een mens vragen</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+        <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.015em; color: #1D2257">Twee gesprekken, één doel</h2>
+        <p style="margin: 0">Het gaat niet om het vervangen van de telefoon, maar om het ontlasten van de spreekkamer. Door de anamnese vooraf uit te vragen, start het consult direct bij de kern.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
+        <div style="border: 1px solid #EFDCD1; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 15px; color: #5B6080">Vóór het consult</p>
+          <h3 style="margin: 0; font-size: 26px; color: #1D2257">Intake</h3>
+          <p style="margin: 0">Het medische deel: klachtenbeeld, voorgeschiedenis, medicatie en contra-indicaties. Het niet-medische deel: verwachtingen, vragen en de praktische voorbereiding.</p>
+        </div>
+        <div style="border: 1px solid #EFDCD1; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 15px; color: #5B6080">Na de behandeling</p>
+          <h3 style="margin: 0; font-size: 26px; color: #1D2257">Evaluatie en PREM</h3>
+          <p style="margin: 0">Hoe verloopt het herstel, hoe heeft de patiënt de zorg ervaren, en zijn er signalen die om opvolging vragen? Veel instellingen meten patiëntervaring al met de PREM; een gesprek voegt de toelichting toe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FCF1EB">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+        <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.015em; color: #1D2257">Wat betekent dit voor de patiënt?</h2>
+        <p style="margin: 0">Zo gaat het straks in zijn werk.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px">
+        <li style="border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+          <div aria-hidden="true" style="height: 200px; background: #EEF0FA; padding: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+            <div style="width: 100%; max-width: 230px; background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #1D2257">
+              <b style="font-size: 14px">Uw intakegesprek</b>
+              <span>U kunt het gesprek voeren wanneer het u uitkomt, ook &rsquo;s avonds.</span>
+              <span style="align-self: flex-start; background: #3A4BAD; color: #FFFFFF; border-radius: 8px; padding: 4px 10px; font-weight: 600">Start het gesprek</span>
+            </div>
+          </div>
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px">
+            <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #3A4BAD; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+            <h3 style="margin: 0; font-size: 20px; color: #1D2257">Een uitnodiging bij de verwijzing</h3>
+            <p style="margin: 0; font-size: 16px">De patiënt krijgt een link en een korte uitleg over wat het gesprek is.</p>
+          </div>
+        </li>
+        <li style="border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+          <div aria-hidden="true" style="height: 200px; background: #EEF0FA; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px">
+            <svg width="160" height="44" viewBox="0 0 160 44"><rect x="0" y="18" width="5" height="8" rx="2.5" fill="#D9B19E"></rect><rect x="11" y="12" width="5" height="20" rx="2.5" fill="#D9B19E"></rect><rect x="22" y="6" width="5" height="32" rx="2.5" fill="#3A4BAD"></rect><rect x="33" y="14" width="5" height="16" rx="2.5" fill="#3A4BAD"></rect><rect x="44" y="0" width="5" height="44" rx="2.5" fill="#3A4BAD"></rect><rect x="55" y="10" width="5" height="24" rx="2.5" fill="#3A4BAD"></rect><rect x="66" y="16" width="5" height="12" rx="2.5" fill="#D9B19E"></rect><rect x="77" y="4" width="5" height="36" rx="2.5" fill="#3A4BAD"></rect><rect x="88" y="12" width="5" height="20" rx="2.5" fill="#3A4BAD"></rect><rect x="99" y="18" width="5" height="8" rx="2.5" fill="#D9B19E"></rect><rect x="110" y="8" width="5" height="28" rx="2.5" fill="#3A4BAD"></rect><rect x="121" y="14" width="5" height="16" rx="2.5" fill="#D9B19E"></rect><rect x="132" y="17" width="5" height="10" rx="2.5" fill="#D9B19E"></rect><rect x="143" y="19" width="5" height="6" rx="2.5" fill="#D9B19E"></rect><rect x="154" y="20" width="5" height="4" rx="2" fill="#D9B19E"></rect></svg>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: #1D2257"><span style="background: #FFFFFF; border: 1px solid #C9CEEE; border-radius: 999px; padding: 3px 10px">Dag en nacht</span><span style="background: #FFFFFF; border: 1px solid #C9CEEE; border-radius: 999px; padding: 3px 10px">Eigen tempo</span></div>
+          </div>
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px">
+            <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #3A4BAD; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+            <h3 style="margin: 0; font-size: 20px; color: #1D2257">Een gesprek op een eigen moment</h3>
+            <p style="margin: 0; font-size: 16px">Met stem, in een eigen tempo, zonder in de wacht te staan.</p>
+          </div>
+        </li>
+        <li style="border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+          <div aria-hidden="true" style="height: 200px; background: #EEF0FA; padding: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+            <div style="width: 100%; max-width: 230px; background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #1D2257; border-left: 4px solid #B79685">
+              <b style="font-size: 14px">Aandachtspunt</b>
+              <span>Antwoord valt onder een escalatieregel.</span>
+              <span style="color: #6E5545">Een medewerker neemt contact op.</span>
+            </div>
+          </div>
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px">
+            <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #3A4BAD; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+            <h3 style="margin: 0; font-size: 20px; color: #1D2257">Een mens waar het moet</h3>
+            <p style="margin: 0; font-size: 16px">Bij een antwoord dat aandacht vraagt, of als de patiënt dat wil, neemt een medewerker het over.</p>
+          </div>
+        </li>
+        <li style="border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+          <div aria-hidden="true" style="height: 200px; background: #EEF0FA; padding: 18px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+            <div style="width: 100%; max-width: 230px; background: #FFFFFF; border-radius: 14px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 1.3; color: #1D2257">
+              <b style="font-size: 14px">Intakeverslag</b>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #EFDCD1; padding-bottom: 5px"><span style="color: #5B6080">Klachtenbeeld</span><span>ingevuld</span></div>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #EFDCD1; padding-bottom: 5px"><span style="color: #5B6080">Medicatie</span><span>ingevuld</span></div>
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6080">Verwachtingen</span><span>ingevuld</span></div>
+            </div>
+          </div>
+          <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px">
+            <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #3A4BAD; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span>
+            <h3 style="margin: 0; font-size: 20px; color: #1D2257">Een voorbereide medisch specialist</h3>
+            <p style="margin: 0; font-size: 16px">Het consult gaat over wat ertoe doet, niet over het opnieuw uitvragen.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="grenzen" style="background: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 72px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.015em; color: #1D2257">Veilige kaders vanaf dag één, samen ontwikkeld</h2>
+        <p style="margin: 0">Patiëntcontact vraagt om uiterste zorgvuldigheid. Daarom bouwen we deze toepassing in een vaste werkgroep van artsen, operationeel management en onze AI-specialisten, en testen we haar eerst in de praktijk.</p>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+        <li style="border-top: 3px solid #F0C4AE; padding-top: 14px"><strong style="color: #1D2257">Geen diagnose en geen advies.</strong> Het gesprek verzamelt en ordent informatie voor de behandelaar.</li>
+        <li style="border-top: 3px solid #F0C4AE; padding-top: 14px"><strong style="color: #1D2257">Escalatieregels per vraag.</strong> Samen met de medisch specialisten leggen we vast wanneer een mens ingrijpt.</li>
+        <li style="border-top: 3px solid #F0C4AE; padding-top: 14px"><strong style="color: #1D2257">Eerst juridisch getoetst.</strong> Triage en koppeling met het EPD komen pas na juridische toetsing.</li>
+        <li style="border-top: 3px solid #F0C4AE; padding-top: 14px"><strong style="color: #1D2257">Altijd een mens als alternatief.</strong> De patiënt weet vooraf wat er gebeurt en kan kiezen voor een medewerker.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="background: #3A4BAD; color: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 72px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: #FFFFFF">Meedenken over de digitale intake?</h2>
+        <p style="margin: 0; color: #E6E8F7">We praten graag met klinieken en medisch specialisten die dezelfde vraag hebben: meer tijd in de spreekkamer voor wat ertoe doet.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="/contact#kennismaking" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center">Plan een gesprek</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
