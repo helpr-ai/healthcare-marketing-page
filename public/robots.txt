@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://helprhealthcare.ai/sitemap-index.xml

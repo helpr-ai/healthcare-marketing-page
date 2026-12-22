@@ -7,3 +7,6 @@ dist
 .DS_Store
 .vscode
 .idea
+
+# Interne wijzigingsinstructies van Jaap; blijven lokaal.
+wijzigingen/
