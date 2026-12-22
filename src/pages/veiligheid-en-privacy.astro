@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Veiligheid en privacy — Helpr Healthcare';
 const description =
-  'Hoe Helpr Healthcare gegevens van medewerkers en patiënten beschermt: security, verwerking, privacy en gegevensexport. Zodat u kunt beoordelen of we aan uw eisen voldoen.';
+  'Hoe Helpr Healthcare omgaat met gegevens van uw medewerkers en patiënten: security, verwerking, privacy en gegevensexport. Voor details nemen we graag persoonlijk contact op.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -11,7 +11,7 @@ const description =
     <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-direction: column; gap: 28px">
       <nav aria-label="Kruimelpad" style="font-size: 15px; color: #5B6080"><a href="/" style="color: #4A5390">Home</a> / Veiligheid en privacy</nav>
       <h1 style="margin: 0; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; color: #1D2257; font-weight: 700">Zorggegevens beschermd</h1>
-      <p style="margin: 0; font-size: 21px; line-height: 1.55; max-width: 40em">Helpr Healthcare verwerkt de meest gevoelige gegevens die er zijn: gegevens van uw medewerkers en patiënten. Beveiliging is daarom geen sluitstuk maar een uitgangspunt bij alles wat we bouwen. Hieronder leest u hoe we die gegevens beschermen, zodat u kunt beoordelen of Helpr Healthcare aan uw eisen voldoet.</p>
+      <p style="margin: 0; font-size: 21px; line-height: 1.55; max-width: 40em">Helpr Healthcare verwerkt de meest gevoelige gegevens die er zijn: gegevens van uw medewerkers en patiënten. Beveiliging is daarom geen sluitstuk maar een uitgangspunt bij alles wat we bouwen. Hieronder leest u op hoofdlijnen hoe we daarmee omgaan; voor de actuele details nemen we graag persoonlijk contact met u op.</p>
       <nav aria-label="Onderwerpen" style="display: flex; flex-wrap: wrap; gap: 10px">
         <a href="#security" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 18px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center; border: 1.5px solid #D9B19E; font-weight: 600">Security</a>
         <a href="#verwerking" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 18px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center; border: 1.5px solid #D9B19E; font-weight: 600">Verwerking</a>
@@ -22,67 +22,44 @@ const description =
   </section>
 
   <section id="security" style="background: #FFFFFF">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
       <h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: #1D2257">Security</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
-        <article style="border: 1px solid #EFDCD1; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-          <span style="align-self: flex-start; background: #FFFFFF; color: #1D2257; font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; border: 1.5px solid #B79685">Te bevestigen</span>
-          <h3 style="margin: 0; font-size: 24px; color: #1D2257">Versleuteld, onderweg en in rust</h3>
-          <p style="margin: 0">Gegevens zijn versleuteld tijdens transport (TLS) en in rust, zowel in de opslag als in de database. Zo zijn ze beschermd tussen uw apparaat en onze servers.</p>
-        </article>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0">Beveiliging ontwerpen we vanaf de eerste regel code, en we leggen die vast per klant in een verwerkersovereenkomst. We nemen informatiebeveiligingsvragenlijsten en audits van uw adviseur of functionaris gegevensbescherming graag in behandeling.</p>
+        <a href="/#contact" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Meer informatie? Neem contact op</a>
       </div>
     </div>
   </section>
 
   <section id="verwerking" style="background: #FCF1EB">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
-        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: #1D2257">Verwerking</h2>
-        <article style="background: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-          <span style="align-self: flex-start; background: #FFFFFF; color: #1D2257; font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; border: 1.5px solid #B79685">Te bevestigen</span>
-          <h3 style="margin: 0; font-size: 24px; color: #1D2257">Alles binnen de EER</h3>
-          <p style="margin: 0">Verwerkt en opgeslagen in de regio Amsterdam en Parijs. Klinische gegevens staan op een afgescheiden medisch cluster. In onze infrastructuur verlaten gegevens de EER niet.</p>
-        </article>
-      </div>
-      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #EFDCD1; border-radius: 20px">
-        <table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 17px; text-align: left">
-          <thead>
-            <tr style="color: #1D2257; background: #FFFFFF">
-              <th scope="col" style="padding: 18px 24px; font-weight: 700; width: 260px">Onderwerp</th>
-              <th scope="col" style="padding: 18px 24px; font-weight: 700">Hoe het zit</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-top: 1px solid #EFDCD1"><th scope="row" style="padding: 16px 24px; color: #1D2257; font-weight: 600">Menselijke regie</th><td style="padding: 16px 24px">De AI voert gesprekken en ordent de uitkomst. Een professional beoordeelt elke uitkomst en neemt de besluiten.</td></tr>
-            <tr style="border-top: 1px solid #EFDCD1"><th scope="row" style="padding: 16px 24px; color: #1D2257; font-weight: 600">Opnames</th><td style="padding: 16px 24px">Worden verwijderd zodra het gesprek is uitgeschreven.</td></tr>
-            <tr style="border-top: 1px solid #EFDCD1"><th scope="row" style="padding: 16px 24px; color: #1D2257; font-weight: 600">Verslagen</th><td style="padding: 16px 24px">Opgeslagen in de EU. Bewaartermijn: [in te vullen].</td></tr>
-            <tr style="border-top: 1px solid #EFDCD1"><th scope="row" style="padding: 16px 24px; color: #1D2257; font-weight: 600">Verwerking door AI-diensten</th><td style="padding: 16px 24px">[In te vullen: leveranciers en verwerkingsregio]</td></tr>
-            <tr style="border-top: 1px solid #EFDCD1"><th scope="row" style="padding: 16px 24px; color: #1D2257; font-weight: 600">Training van modellen</th><td style="padding: 16px 24px">[Te bevestigen: gegevens van klanten worden niet gebruikt om AI-modellen te trainen]</td></tr>
-          </tbody>
-        </table>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
+      <h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: #1D2257">Verwerking</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0">Een professional beoordeelt elke uitkomst en neemt de besluiten. In onze verwerkersovereenkomst leggen we per klant vast welke gegevens we verwerken, waar ze staan, hoe lang we ze bewaren en welke leveranciers we daarbij inzetten.</p>
+        <p style="margin: 0">Vanaf Q1 2027 worden spraakverwerking, documenten en taalmodellen volledig binnen Europa verwerkt en opgeslagen.</p>
+        <a href="/#contact" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Meer informatie? Neem contact op</a>
       </div>
     </div>
   </section>
 
   <section id="privacy" style="background: #FFFFFF">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
       <h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: #1D2257">Privacy</h2>
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <h3 style="margin: 0; font-size: 24px; color: #1D2257">Hoe we omgaan met uw gegevens</h3>
+      <div style="display: flex; flex-direction: column; gap: 14px">
         <p style="margin: 0">Vóór het eerste gesprek tekenen we samen een verwerkersovereenkomst onder artikel 28 van de AVG. U bent verwerkingsverantwoordelijke en blijft eigenaar van de gegevens. Helpr Healthcare is verwerker en handelt uitsluitend in opdracht.</p>
         <p style="margin: 0">Bij het medewerkerstevredenheidsonderzoek (MTO) ontvangt de organisatie alleen uitkomsten per groep, met een minimale groepsgrootte, en nooit antwoorden op persoonsniveau.</p>
         <p style="margin: 0">Privacyverklaring [link]</p>
+        <a href="/#contact" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Meer informatie? Neem contact op</a>
       </div>
     </div>
   </section>
 
   <section id="gegevensexport" style="background: #FCF1EB">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 72px; align-items: start">
       <h2 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: #1D2257">Gegevensexport</h2>
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <h3 style="margin: 0; font-size: 24px; color: #1D2257">Uw gegevens blijven van u</h3>
+      <div style="display: flex; flex-direction: column; gap: 14px">
         <p style="margin: 0">U houdt de regie over uw gegevens. Geen afhankelijkheid van Helpr Healthcare.</p>
-        <p style="margin: 0">[In te vullen: hoe en in welk formaat u uw gegevens exporteert, en wat er met de gegevens gebeurt bij het einde van de overeenkomst]</p>
+        <a href="/#contact" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Meer informatie? Neem contact op</a>
       </div>
     </div>
   </section>
@@ -94,7 +71,7 @@ const description =
         <p style="margin: 0; color: #E6E8F7">We lichten onze aanpak graag toe, ook aan uw adviseur informatiebeveiliging of functionaris gegevensbescherming.</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <a href="/#contact" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center">Plan een gesprek</a>
+        <a href="/#contact" style="background: #FFFFFF; color: #1D2257; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 14px; font-weight: 600; display: inline-flex; align-items: center">Plan een kennismaking</a>
       </div>
     </div>
   </section>
